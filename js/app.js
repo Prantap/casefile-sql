@@ -32,7 +32,7 @@
 
   function defaultState() {
     return {
-      theme: 'dark',
+      theme: 'auto',
       lang: 'en',
       haystack: false,
       xp: 0,
@@ -152,16 +152,44 @@
     return { cur, next, pct };
   }
 
-  // ---------- Theme ----------
-  function applyTheme() {
-    document.documentElement.setAttribute('data-theme', state.theme);
-    $('btnTheme').textContent = state.theme === 'dark' ? '☀' : '◐';
+  // ---------- Theme (Light / Dark / Auto) ----------
+  const systemDarkMq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+  function resolveEffectiveTheme(pref) {
+    if (pref === 'light' || pref === 'dark') return pref;
+    return systemDarkMq && systemDarkMq.matches ? 'dark' : 'light';
   }
 
-  function toggleTheme() {
-    state.theme = state.theme === 'dark' ? 'light' : 'dark';
+  function applyTheme() {
+    const pref = state.theme === 'light' || state.theme === 'dark' || state.theme === 'auto'
+      ? state.theme
+      : 'auto';
+    state.theme = pref;
+    const effective = resolveEffectiveTheme(pref);
+    document.documentElement.setAttribute('data-theme', effective);
+    document.querySelectorAll('[data-theme-set]').forEach(btn => {
+      const active = btn.dataset.themeSet === pref;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  }
+
+  function setTheme(pref) {
+    state.theme = pref;
     applyTheme();
     saveState();
+    const label = pref === 'auto'
+      ? `Auto (${resolveEffectiveTheme('auto')})`
+      : pref === 'light'
+      ? 'Light'
+      : 'Dark';
+    showToast(`Theme: ${label}`);
+  }
+
+  if (systemDarkMq && typeof systemDarkMq.addEventListener === 'function') {
+    systemDarkMq.addEventListener('change', () => {
+      if (state.theme === 'auto') applyTheme();
+    });
   }
 
   // ---------- Topbar & Stats ----------
@@ -1704,7 +1732,9 @@
   // ---------- Event Bindings ----------
   function bindEvents() {
     $('btnHome').addEventListener('click', showHub);
-    $('btnTheme').addEventListener('click', toggleTheme);
+    document.querySelectorAll('[data-theme-set]').forEach(btn => {
+      btn.addEventListener('click', () => setTheme(btn.dataset.themeSet));
+    });
     $('langSelect').addEventListener('change', e => {
       state.lang = e.target.value;
       saveState();

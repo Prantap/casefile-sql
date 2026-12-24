@@ -1735,6 +1735,33 @@ table.result-table tr:hover td { background: var(--bg-hover); }
 }
 .lang-select:focus { outline: none; border-color: var(--accent); }
 
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  gap: 2px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+}
+.theme-opt {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 5px 7px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.14s, color 0.14s;
+}
+.theme-opt:hover { color: var(--text); }
+.theme-opt.is-active {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
 .btn.is-haystack {
   background: var(--info-soft);
   border-color: var(--info);
@@ -2210,7 +2237,11 @@ table.result-table th.is-sortable:hover { color: var(--text); }
         <option value="es">ES</option>
         <option value="hi">HI</option>
       </select>
-      <button type="button" class="btn btn-icon btn-sm" id="btnTheme" title="Toggle Dark/Light Theme" aria-label="Toggle theme">◐</button>
+      <div class="theme-toggle" id="themeToggle" role="group" aria-label="Theme preference">
+        <button type="button" class="theme-opt" data-theme-set="light" title="Light background" aria-label="Light theme">☀</button>
+        <button type="button" class="theme-opt" data-theme-set="dark" title="Dark background" aria-label="Dark theme">☾</button>
+        <button type="button" class="theme-opt" data-theme-set="auto" title="Auto (match device setting)" aria-label="Auto theme">Auto</button>
+      </div>
     </div>
   </header>
 
@@ -7940,7 +7971,7 @@ else if (typeof exports === 'object'){
 
   function defaultState() {
     return {
-      theme: 'dark',
+      theme: 'auto',
       lang: 'en',
       haystack: false,
       xp: 0,
@@ -8060,16 +8091,44 @@ else if (typeof exports === 'object'){
     return { cur, next, pct };
   }
 
-  // ---------- Theme ----------
-  function applyTheme() {
-    document.documentElement.setAttribute('data-theme', state.theme);
-    $('btnTheme').textContent = state.theme === 'dark' ? '☀' : '◐';
+  // ---------- Theme (Light / Dark / Auto) ----------
+  const systemDarkMq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+  function resolveEffectiveTheme(pref) {
+    if (pref === 'light' || pref === 'dark') return pref;
+    return systemDarkMq && systemDarkMq.matches ? 'dark' : 'light';
   }
 
-  function toggleTheme() {
-    state.theme = state.theme === 'dark' ? 'light' : 'dark';
+  function applyTheme() {
+    const pref = state.theme === 'light' || state.theme === 'dark' || state.theme === 'auto'
+      ? state.theme
+      : 'auto';
+    state.theme = pref;
+    const effective = resolveEffectiveTheme(pref);
+    document.documentElement.setAttribute('data-theme', effective);
+    document.querySelectorAll('[data-theme-set]').forEach(btn => {
+      const active = btn.dataset.themeSet === pref;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  }
+
+  function setTheme(pref) {
+    state.theme = pref;
     applyTheme();
     saveState();
+    const label = pref === 'auto'
+      ? `Auto (${resolveEffectiveTheme('auto')})`
+      : pref === 'light'
+      ? 'Light'
+      : 'Dark';
+    showToast(`Theme: ${label}`);
+  }
+
+  if (systemDarkMq && typeof systemDarkMq.addEventListener === 'function') {
+    systemDarkMq.addEventListener('change', () => {
+      if (state.theme === 'auto') applyTheme();
+    });
   }
 
   // ---------- Topbar & Stats ----------
@@ -9612,7 +9671,9 @@ else if (typeof exports === 'object'){
   // ---------- Event Bindings ----------
   function bindEvents() {
     $('btnHome').addEventListener('click', showHub);
-    $('btnTheme').addEventListener('click', toggleTheme);
+    document.querySelectorAll('[data-theme-set]').forEach(btn => {
+      btn.addEventListener('click', () => setTheme(btn.dataset.themeSet));
+    });
     $('langSelect').addEventListener('change', e => {
       state.lang = e.target.value;
       saveState();

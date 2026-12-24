@@ -40,7 +40,11 @@
         <option value="es">ES</option>
         <option value="hi">HI</option>
       </select>
-      <button type="button" class="btn btn-icon btn-sm" id="btnTheme" title="Toggle Dark/Light Theme" aria-label="Toggle theme">◐</button>
+      <div class="theme-toggle" id="themeToggle" role="group" aria-label="Theme preference">
+        <button type="button" class="theme-opt" data-theme-set="light" title="Light background" aria-label="Light theme">☀</button>
+        <button type="button" class="theme-opt" data-theme-set="dark" title="Dark background" aria-label="Dark theme">☾</button>
+        <button type="button" class="theme-opt" data-theme-set="auto" title="Auto (match device setting)" aria-label="Auto theme">Auto</button>
+      </div>
     </div>
   </header>
 
