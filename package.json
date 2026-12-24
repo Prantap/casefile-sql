@@ -1,0 +1,17 @@
+{
+  "name": "casefile-sql",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "verify": "node scripts/verify-cases.mjs",
+    "build": "node scripts/build-standalone.mjs",
+    "start": "python3 -m http.server 4173 --bind 127.0.0.1"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "dependencies": {
+    "sql.js": "^1.17.0"
+  },
+  "private": true
+}

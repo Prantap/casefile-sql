@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CASEFILE // SQL — Cumulative SQL Detective Academy</title>
+  <meta name="description" content="Learn Basic, Medium, and Advanced SQL cumulatively by solving 9 interactive detective mysteries powered by real SQLite in your browser." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23d89e3f'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-weight='800' font-size='14' fill='%2312100e'%3ECF%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:14px;min-width:0;">
+      <button type="button" class="brand-btn" id="btnHome" title="Return to Case Board">
+        <span class="brand-mark">CF</span>
+        <span>
+          <span class="brand-title">Casefile</span>
+          <span class="brand-sub">// SQL</span>
+        </span>
+      </button>
+      <div class="topbar-mid" id="topbarCrumb" style="display:none;">
+        <span style="color:var(--border-strong);">/</span>
+        <span class="case-crumb" id="crumbText"></span>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <button type="button" class="xp-pill" id="btnMastery" title="Open SQL Concept Mastery Matrix">
+        <span class="xp-label">Rank</span>
+        <span class="xp-num" id="topXp">0 XP</span>
+        <span class="xp-label" style="color:var(--text-dim);">· <span id="topMasteryCount">0/23</span></span>
+      </button>
+      <button type="button" class="btn btn-sm" id="btnMcqNav" title="Practice 90 Basic SQL MCQs segmented by case"><span data-i18n="navMcqs">MCQs</span> <span class="mono" style="color:var(--accent);margin-left:2px;" id="topMcqCount">0/90</span></button>
+      <button type="button" class="btn btn-sm" id="btnJournalNav" title="Visual SQL guides with inline runnable walkthrough editors" data-i18n="navJournal">Journal</button>
+      <button type="button" class="btn btn-sm" id="btnManual" data-i18n="navManual">Field Manual</button>
+      <button type="button" class="btn btn-sm" id="btnProfiles" title="Local profiles & cross-device progress JSON backup/restore">Profiles</button>
+      <select id="langSelect" class="lang-select" aria-label="Interface language" title="UI Language">
+        <option value="en">EN</option>
+        <option value="pt">PT</option>
+        <option value="es">ES</option>
+        <option value="hi">HI</option>
+      </select>
+      <button type="button" class="btn btn-icon btn-sm" id="btnTheme" title="Toggle Dark/Light Theme" aria-label="Toggle theme">◐</button>
+    </div>
+  </header>
+
+  <!-- CASE BOARD HUB -->
+  <main class="view is-active" id="viewHub">
+    <div class="hub-shell">
+      <section class="hub-hero has-art">
+        <img src="assets/hero-desk.jpg" alt="" class="hub-hero-art" aria-hidden="true" />
+        <div class="hub-hero-scrim" aria-hidden="true"></div>
+        <div class="hub-hero-copy">
+          <div class="hub-eyebrow" data-i18n="heroEyebrow">Real SQLite 3 · 100% Free · Zero Setup</div>
+          <h1 id="heroTitleHtml">Learn SQL from <code>SELECT</code> to recursive graphs by cracking cases.</h1>
+          <p class="hub-lead" id="heroLeadText">
+            Eleven interconnected detective investigations built to take you cumulatively from gentle Basic primers and messy-data cleanup through Medium anti-joins &amp; subqueries to Advanced CTEs, window functions, and recursive graph walks—with instant query feedback, interactive ERDs, Haystack scale mode, 90 Basic MCQs, and inline Journal labs.
+          </p>
+          <div class="hub-cta-row">
+            <button type="button" class="btn btn-primary" id="btnStartNext">Start Case 01 →</button>
+            <button type="button" class="btn" id="btnOpenMcqHero" data-i18n="ctaMcq">Practice 90 Basic MCQs</button>
+            <button type="button" class="btn" id="btnOpenJournalHero" data-i18n="ctaJournal">Detective’s Journal</button>
+            <button type="button" class="btn btn-ghost" id="btnOpenMasteryHero" data-i18n="ctaMatrix">View Skill Matrix</button>
+            <button type="button" class="btn btn-ghost" id="btnOpenManualHero" data-i18n="ctaManual">SQL Field Manual</button>
+          </div>
+        </div>
+
+        <aside class="dossier-summary" aria-label="Detective Progress">
+          <div class="dossier-top">
+            <div class="rank-badge" id="hubRankBadge">JA</div>
+            <div class="dossier-rank-meta">
+              <div class="dossier-rank-label" id="hubProfileLabel">Active Profile · Default</div>
+              <div class="dossier-rank-name" id="hubRankTitle">Junior Analyst</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="stat-num" style="color:var(--accent);" id="hubXp">0</div>
+              <div class="stat-lbl">XP</div>
+            </div>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" id="hubXpBar" style="width:0%;"></div></div>
+          <div class="dossier-stats">
+            <div>
+              <div class="stat-num" id="hubCasesSolved">0/11</div>
+              <div class="stat-lbl" data-i18n="casesClosed">Cases Closed</div>
+            </div>
+            <div>
+              <div class="stat-num" id="hubStepsSolved">0/38</div>
+              <div class="stat-lbl" data-i18n="checkpoints">Checkpoints</div>
+            </div>
+            <div>
+              <div class="stat-num" id="hubConcepts">0/25</div>
+              <div class="stat-lbl" data-i18n="sqlSkills">SQL Skills</div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <div class="tier-filter-bar">
+        <div class="segmented" role="tablist" aria-label="Filter cases by tier">
+          <button type="button" class="seg-btn is-active" data-tier-filter="all" id="fltAll">All Tiers (11)</button>
+          <button type="button" class="seg-btn" data-tier-filter="basic" id="fltBasic">Basic (5)</button>
+          <button type="button" class="seg-btn" data-tier-filter="medium" id="fltMedium">Medium (3)</button>
+          <button type="button" class="seg-btn" data-tier-filter="advanced" id="fltAdvanced">Advanced (3)</button>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button type="button" class="btn btn-sm" id="btnHubProfiles">Backup / Profiles</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnResetProgress">Reset Progress</button>
+        </div>
+      </div>
+
+      <div id="caseBoardContainer"></div>
+
+      <section class="upgrade-strip" aria-label="Why Casefile goes beyond classic SQL games">
+        <div class="upgrade-item">
+          <strong>True Advanced SQL</strong>
+          <span>Goes well past basic JOINs into anti-joins, self-joins, CTE pipelines, LAG/LEAD bursts, running totals, NOT EXISTS &amp; recursive CTEs.</span>
+        </div>
+        <div class="upgrade-item">
+          <strong>Flexible Result Checking</strong>
+          <span>Checks evidence checkpoints independently of row order or aliases—plus multi-part culprit warrants with zero SQLite trigger spoilers.</span>
+        </div>
+        <div class="upgrade-item">
+          <strong>Cumulative Concept Coach</strong>
+          <span>Automatically detects which SQL patterns your query actually used and compares your answer against idiomatic pro queries.</span>
+        </div>
+        <div class="upgrade-item">
+          <strong>Real Crime-Lab Workspace</strong>
+          <span>Interactive SVG ERD, click-to-insert columns, pinned evidence locker, scratchpad notes, friendly error coach &amp; EXPLAIN QUERY PLAN.</span>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- INVESTIGATION WORKSPACE -->
+  <main class="view" id="viewWorkspace">
+    <div class="workspace-shell">
+      <!-- LEFT PANE -->
+      <aside class="pane-left">
+        <nav class="tab-bar" role="tablist">
+          <button type="button" class="tab-btn is-active" data-left-tab="mission">Mission</button>
+          <button type="button" class="tab-btn" data-left-tab="schema">Schema &amp; ERD</button>
+          <button type="button" class="tab-btn" data-left-tab="mcqs" id="tabBtnMcqs">MCQs <span class="tab-count" id="wsMcqCount">18</span></button>
+          <button type="button" class="tab-btn" data-left-tab="evidence">Evidence <span class="tab-count" id="evidenceCount">0</span></button>
+          <button type="button" class="tab-btn" data-left-tab="history">History <span class="tab-count" id="historyCount">0</span></button>
+        </nav>
+
+        <div class="pane-scroll">
+          <!-- MISSION -->
+          <section class="left-tab-panel is-active" id="panelMission">
+            <div class="mission-cover" id="missionCover"></div>
+            <div class="mission-head">
+              <div class="mission-meta" id="missionMeta"></div>
+              <h2 id="missionTitle"></h2>
+              <p class="mission-brief" id="missionBrief"></p>
+            </div>
+            <div id="missionClauseFlow"></div>
+            <div id="missionPrimer"></div>
+            <div class="mode-row">
+              <div class="segmented">
+                <button type="button" class="seg-btn is-active" id="btnModeGuided">Guided Steps</button>
+                <button type="button" class="seg-btn" id="btnModeFree">Free-Roam</button>
+              </div>
+              <span style="font-size:11.5px;color:var(--text-dim);" id="modeHint">Step-by-step checkpoints</span>
+            </div>
+            <div id="checkpointList"></div>
+          </section>
+
+          <!-- SCHEMA & ERD -->
+          <section class="left-tab-panel" id="panelSchema">
+            <div id="erdContainer"></div>
+            <div class="schema-list" id="schemaList"></div>
+          </section>
+
+          <!-- IN-CASE MCQS -->
+          <section class="left-tab-panel" id="panelMcqs">
+            <div id="wsMcqContainer"></div>
+          </section>
+
+          <!-- EVIDENCE & NOTES -->
+          <section class="left-tab-panel" id="panelEvidence">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+              <h3 style="margin:0;font-family:Georgia,serif;font-size:16px;">Pinned Evidence</h3>
+              <button type="button" class="btn btn-ghost btn-sm" id="btnClearEvidence">Clear Pins</button>
+            </div>
+            <div class="evidence-list" id="evidenceList"></div>
+
+            <h3 style="margin:12px 0 6px;font-family:Georgia,serif;font-size:16px;">Detective's Scratchpad</h3>
+            <p style="margin:0 0 8px;font-size:12px;color:var(--text-dim);">Auto-saved locally for this case file.</p>
+            <textarea class="notes-area" id="caseNotes" placeholder="Jot suspects, IDs, timestamps, or hypotheses here..."></textarea>
+          </section>
+
+          <!-- HISTORY -->
+          <section class="left-tab-panel" id="panelHistory">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+              <h3 style="margin:0;font-family:Georgia,serif;font-size:16px;">Query History</h3>
+              <span style="font-size:11.5px;color:var(--text-dim);">Click any entry to reload</span>
+            </div>
+            <div id="historyList"></div>
+          </section>
+        </div>
+
+        <div class="warrant-bar">
+          <div class="warrant-progress" id="warrantProgress">0 / 3 checkpoints verified</div>
+          <button type="button" class="btn btn-primary btn-sm" id="btnOpenWarrant">Submit Warrant →</button>
+        </div>
+      </aside>
+
+      <!-- RIGHT PANE -->
+      <section class="pane-right">
+        <div class="editor-section">
+          <div class="editor-toolbar">
+            <div class="toolbar-group">
+              <button type="button" class="btn btn-primary btn-sm" id="btnRunSql" title="Run SQL (Ctrl/Cmd + Enter)" data-i18n="btnRun">▶ Run SQL</button>
+              <button type="button" class="btn btn-success btn-sm" id="btnCheckStep" data-i18n="btnCheck">✓ Check Step</button>
+              <button type="button" class="btn btn-sm" id="btnExplain" data-i18n="btnExplain">Explain Plan</button>
+              <button type="button" class="btn btn-sm" id="btnToggleHaystack" title="Toggle realistic multi-hundred-row distractor records (Knight Lab haystack scale)">Standard DB</button>
+            </div>
+            <div class="toolbar-group">
+              <button type="button" class="btn btn-ghost btn-sm" id="btnDownloadDb" title="Download this case as a real SQLite .db file for DB Browser / DBeaver" data-i18n="btnDownloadDb">Download .db</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btnPrintCase" title="Print or save case brief as PDF handout" data-i18n="printBtn">Print</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btnIntrospect" data-i18n="btnTables">Tables</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btnResetSql" data-i18n="btnReset">Reset</button>
+            </div>
+          </div>
+
+          <div class="editor-shell">
+            <div class="editor-gutter" id="editorGutter">1</div>
+            <div class="editor-code-wrap">
+              <pre class="editor-highlight" id="editorHighlight" aria-hidden="true"></pre>
+              <textarea class="editor-textarea" id="editorTextarea" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" aria-label="SQL Query Editor"></textarea>
+              <div class="ac-popup" id="acPopup" role="listbox" style="display:none;"></div>
+            </div>
+          </div>
+
+          <div class="editor-statusbar">
+            <div class="detected-concepts" id="detectedConcepts">
+              <span>Techniques detected:</span>
+              <span style="color:var(--text-dim);">Run a query to analyze SQL skills</span>
+            </div>
+            <span>Ctrl+Enter: run · Ctrl+Space: autocomplete</span>
+          </div>
+        </div>
+
+        <div class="results-section">
+          <div class="results-head">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <span id="resultsMeta">Ready · SQLite engine loaded</span>
+              <span id="resultsTiming" class="mono"></span>
+            </div>
+            <div class="results-controls" id="resultsControls" style="display:none;">
+              <div class="segmented" style="padding:2px;">
+                <button type="button" class="seg-btn is-active" style="padding:2px 8px;font-size:11px;" id="btnResViewTable">Table</button>
+                <button type="button" class="seg-btn" style="padding:2px 8px;font-size:11px;" id="btnResViewChart">Chart</button>
+              </div>
+              <label style="font-size:11px;color:var(--text-dim);display:inline-flex;align-items:center;gap:4px;">
+                Rows
+                <select id="pageSizeSelect" class="lang-select" style="padding:2px 5px;font-size:11px;">
+                  <option value="25">25</option>
+                  <option value="50">50</option>
+                  <option value="100">100</option>
+                  <option value="999999">All</option>
+                </select>
+              </label>
+              <span id="pageIndicator" class="mono" style="font-size:11px;color:var(--text-dim);">1/1</span>
+              <button type="button" class="btn btn-sm" style="padding:2px 7px;font-size:11px;" id="btnPagePrev">←</button>
+              <button type="button" class="btn btn-sm" style="padding:2px 7px;font-size:11px;" id="btnPageNext">→</button>
+              <button type="button" class="btn btn-sm" style="padding:2px 8px;font-size:11px;" id="btnExportCsv" title="Download results as CSV">CSV</button>
+            </div>
+          </div>
+          <div class="results-body" id="resultsBody">
+            <div class="empty-state">
+              Run your first query to inspect the case database. Tip: start with <code>Tables</code> or click any table row count in <strong>Schema &amp; ERD</strong>.
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- BASIC MCQ ARENA VIEW -->
+  <main class="view" id="viewMcq">
+    <div class="mcq-shell">
+      <div class="mcq-hero">
+        <div>
+          <div class="hub-eyebrow">Interview &amp; Exam Practice · 90 Questions</div>
+          <h1>Basic SQL MCQ Drill</h1>
+          <p class="hub-lead">
+            Segmented directly across all 5 Basic cases (<code>CF-01</code>–<code>CF-05</code>), covering 18 high-signal questions per topic—including NULL three-valued logic, the <code>NOT IN</code> trap, <code>COUNT(*)</code> vs <code>COUNT(col)</code>, <code>HAVING</code> vs <code>WHERE</code>, integer division, <code>COALESCE</code>/<code>NULLIF</code>, <code>CASE WHEN</code> order, and <code>INNER JOIN</code> row multiplication. Earn <strong>+10 XP</strong> for each unique correct answer.
+          </p>
+        </div>
+        <div class="dossier-summary mcq-summary-card">
+          <div class="dossier-stats" style="margin-top:0;padding-top:0;border-top:none;">
+            <div>
+              <div class="stat-num" id="mcqTotalCorrect" style="color:var(--success);">0/90</div>
+              <div class="stat-lbl">Correct</div>
+            </div>
+            <div>
+              <div class="stat-num" id="mcqTotalAttempted">0</div>
+              <div class="stat-lbl">Attempted</div>
+            </div>
+            <div>
+              <div class="stat-num" id="mcqTotalAccuracy">—</div>
+              <div class="stat-lbl">Accuracy</div>
+            </div>
+          </div>
+          <div class="progress-bar" style="margin-top:14px;"><div class="progress-fill" id="mcqOverallBar" style="width:0%;background:var(--success);"></div></div>
+          <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <button type="button" class="btn btn-sm" id="btnMcqBackHub">← Case Board</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btnMcqResetPack">Reset This Pack</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mcq-case-tabs" id="mcqCaseTabs"></div>
+      <div id="mcqPackArena"></div>
+    </div>
+  </main>
+
+  <!-- DETECTIVE'S JOURNAL + INLINE WALKTHROUGH VIEW -->
+  <main class="view" id="viewJournal">
+    <div class="journal-shell">
+      <div class="mcq-hero">
+        <div>
+          <div class="hub-eyebrow">Illustrated SQL Guides · Live Inline Walkthroughs</div>
+          <h1>Detective’s Journal</h1>
+          <p class="hub-lead">
+            Long-form visual guides combining illustrated diagrams (like SQLNoir’s Journal) with independent, runnable SQLite boxes right inside each lesson (like Knight Lab’s Walkthrough). Edit any query inline and watch the output live.
+          </p>
+        </div>
+        <div class="dossier-summary">
+          <div style="font-size:12px;color:var(--text-muted);margin-bottom:8px;"><strong>Shared Practice Tables:</strong> <code>departments</code>, <code>detectives</code>, <code>cases_log</code>, <code>banned_ids</code></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm" id="btnJournalBackHub">← Case Board</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btnJournalToCases">Open Cases →</button>
+          </div>
+        </div>
+      </div>
+      <div class="journal-layout">
+        <nav class="journal-nav" id="journalNav" aria-label="Journal Articles"></nav>
+        <article class="journal-article" id="journalArticle"></article>
+      </div>
+    </div>
+  </main>
+
+  <!-- PROFILES & BACKUP SYNC MODAL -->
+  <div class="backdrop" id="profilesBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-label="Local Profiles and Backup Sync">
+      <div class="modal-head">
+        <div>
+          <h2>Profiles &amp; Progress Backup</h2>
+          <div style="font-size:12px;color:var(--text-muted);">Create separate local learner profiles or export/import JSON to move progress across devices.</div>
+        </div>
+        <button type="button" class="btn btn-icon btn-sm" data-close-modal="profilesBackdrop" aria-label="Close">✕</button>
+      </div>
+      <div id="profilesList" style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px;"></div>
+      <form id="newProfileForm" style="display:flex;gap:8px;margin-bottom:18px;">
+        <input type="text" class="text-input" id="newProfileName" placeholder="New profile name (e.g. Alex)" required maxlength="24" />
+        <button type="submit" class="btn btn-primary btn-sm">Add Profile</button>
+      </form>
+      <div style="border-top:1px solid var(--border);padding-top:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;">
+        <div style="font-size:12px;color:var(--text-dim);">Cross-device backup (offline JSON file)</div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn btn-sm" id="btnExportProgress">Export JSON</button>
+          <label class="btn btn-sm" style="cursor:pointer;">Import JSON<input type="file" id="inputImportProgress" accept="application/json,.json" hidden /></label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FIELD MANUAL DRAWER -->
+  <div class="backdrop drawer-mode" id="manualBackdrop" aria-hidden="true">
+    <aside class="drawer" role="dialog" aria-label="SQL Field Manual">
+      <div class="modal-head" style="margin-bottom:0;">
+        <div>
+          <h2 style="font-size:21px;">SQL Field Manual</h2>
+          <div style="font-size:12px;color:var(--text-dim);">Searchable reference · Basic → Advanced</div>
+        </div>
+        <button type="button" class="btn btn-icon btn-sm" data-close-modal="manualBackdrop" aria-label="Close">✕</button>
+      </div>
+      <input type="search" class="text-input" id="manualSearch" placeholder="Search JOIN, LAG, RECURSIVE, HAVING..." />
+      <div class="segmented" id="manualTierTabs">
+        <button type="button" class="seg-btn is-active" data-manual-tier="all">All</button>
+        <button type="button" class="seg-btn" data-manual-tier="basic">Basic</button>
+        <button type="button" class="seg-btn" data-manual-tier="medium">Medium</button>
+        <button type="button" class="seg-btn" data-manual-tier="advanced">Advanced</button>
+      </div>
+      <div id="manualList" style="display:flex;flex-direction:column;gap:10px;padding-bottom:24px;"></div>
+    </aside>
+  </div>
+
+  <!-- MASTERY MATRIX MODAL -->
+  <div class="backdrop" id="masteryBackdrop" aria-hidden="true">
+    <div class="modal modal-wide" role="dialog" aria-label="SQL Mastery Matrix">
+      <div class="modal-head">
+        <div>
+          <h2>Cumulative SQL Mastery Matrix</h2>
+          <div style="font-size:12.5px;color:var(--text-muted);">
+            Concepts light up <strong>Practiced</strong> when you write them in live queries and <strong>Mastered</strong> when you clear a checkpoint requiring them.
+          </div>
+        </div>
+        <button type="button" class="btn btn-icon btn-sm" data-close-modal="masteryBackdrop" aria-label="Close">✕</button>
+      </div>
+      <div id="masteryContent"></div>
+    </div>
+  </div>
+
+  <!-- WARRANT / ACCUSATION MODAL -->
+  <div class="backdrop" id="warrantBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-label="Submit Warrant">
+      <div class="modal-head">
+        <div>
+          <div class="hub-eyebrow" style="margin-bottom:4px;" id="warrantCaseCode">CF-01</div>
+          <h2 id="warrantTitle">File Warrant</h2>
+        </div>
+        <button type="button" class="btn btn-icon btn-sm" data-close-modal="warrantBackdrop" aria-label="Close">✕</button>
+      </div>
+      <p id="warrantPrompt" style="margin:0 0 12px;font-size:13.5px;color:var(--text-muted);line-height:1.55;"></p>
+      <div class="segmented" style="margin-bottom:14px;">
+        <button type="button" class="seg-btn is-active" id="btnWarrantFormMode">Form Check</button>
+        <button type="button" class="seg-btn" id="btnWarrantSqlMode">Pure SQL (INSERT)</button>
+      </div>
+      <form id="warrantForm"></form>
+      <div id="warrantSqlWrap" style="display:none;">
+        <div style="font-size:12px;color:var(--text-dim);margin-bottom:6px;">
+          Classic Knight Lab style—submit your culprit via SQL (validated outside <code>sqlite_master</code> so schemas never spoil the answer!):
+        </div>
+        <textarea class="notes-area mono" id="warrantSqlInput" style="min-height:92px;font-size:12.5px;"></textarea>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;">
+          <button type="button" class="btn" data-close-modal="warrantBackdrop">Keep Investigating</button>
+          <button type="button" class="btn btn-primary" id="btnSubmitWarrantSql">Run SQL Warrant</button>
+        </div>
+      </div>
+      <div id="warrantFeedback" style="margin-top:14px;"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Data & Runtime Scripts (100% Local, Zero CDN Dependencies) -->
+  <script>window.__CASEFILE_USE_ASM__ = true;</script>
+  <script src="vendor/sql-asm.js"></script>
+  <script src="data/curriculum.js"></script>
+  <script src="data/cases-basic.js"></script>
+  <script src="data/cases-medium.js"></script>
+  <script src="data/cases-advanced.js"></script>
+  <script src="data/basic-mcqs.js"></script>
+  <script src="data/journal.js"></script>
+  <script src="js/haystack.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/erd.js"></script>
+  <script src="js/visualizer.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
