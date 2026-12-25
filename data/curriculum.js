@@ -244,20 +244,20 @@
   const TIERS = {
     basic: {
       id: 'basic',
-      label: 'Act I · The Night of the Murder (Basic SQL)',
-      shortLabel: 'Act I · Basic',
+      label: 'Act I · The Night of the Murder',
+      shortLabel: 'Act I',
       description: '5 beginner-friendly chapters inside the locked study: check door logs, muddy alibis, the poisoned decanter, blackout patrol times, and the missing master key.',
     },
     medium: {
       id: 'medium',
-      label: 'Act II · Uncovering the Plot (Medium SQL)',
-      shortLabel: 'Act II · Medium',
+      label: 'Act II · Uncovering the Plot',
+      shortLabel: 'Act II',
       description: '3 relational chapters through the shadowed manor halls: trace an unscanned parcel, late-night secret phone calls, and a fake staff identity.',
     },
     advanced: {
       id: 'advanced',
-      label: 'Act III · The Mastermind & Arrest (Advanced SQL)',
-      shortLabel: 'Act III · Advanced',
+      label: 'Act III · The Mastermind & Arrest',
+      shortLabel: 'Act III',
       description: '3 forensic chapters in the underground archive: expose blood-money payouts, rapid midnight bank drains, and the recursive syndicate web behind the murder.',
     },
   };

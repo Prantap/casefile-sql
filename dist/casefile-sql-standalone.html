@@ -2699,7 +2699,7 @@ table.result-table th.is-sortable:hover { color: var(--text); }
           <button type="button" class="start-step-card" id="btnPathCase1">
             <span class="start-step-num">2</span>
             <div>
-              <strong>Play Case 01 (Easy)</strong>
+              <strong>Start Act I</strong>
               <span>Find who took the missing ledger in ~5 minutes.</span>
             </div>
           </button>
@@ -2707,7 +2707,7 @@ table.result-table th.is-sortable:hover { color: var(--text); }
             <span class="start-step-num">3</span>
             <div>
               <strong>Try the SQL Quiz</strong>
-              <span>126 short questions (Easy, Medium &amp; Hard) with tips.</span>
+              <span>126 short questions with instant tips.</span>
             </div>
           </button>
         </div>
@@ -2733,7 +2733,7 @@ table.result-table th.is-sortable:hover { color: var(--text); }
 
       <section class="upgrade-strip" aria-label="What makes this easy to learn">
         <div class="upgrade-item">
-          <strong>Easy to Advanced</strong>
+          <strong>Step-by-Step Story</strong>
           <span>Start with simple SELECT commands and smoothly build up to joins, summaries, and pro SQL patterns.</span>
         </div>
         <div class="upgrade-item">
@@ -2910,7 +2910,7 @@ table.result-table th.is-sortable:hover { color: var(--text); }
       <div class="mcq-hero">
         <div>
           <div class="hub-eyebrow">Quick Practice · 90 Questions</div>
-          <h1>Easy SQL Quiz</h1>
+          <h1>SQL Quiz</h1>
           <p class="hub-lead">
             Practice questions grouped by the 5 easy cases (<code>CF-01</code>–<code>CF-05</code>)—18 questions each. Pick an answer to see right away if you got it right and why. Earn <strong>+10 XP</strong> for each new right answer.
           </p>
@@ -3060,16 +3060,16 @@ table.result-table th.is-sortable:hover { color: var(--text); }
       <div class="modal-head" style="margin-bottom:0;">
         <div>
           <h2 style="font-size:21px;">SQL Cheat Sheet</h2>
-          <div style="font-size:12px;color:var(--text-dim);">Quick examples you can search &amp; try · Easy → Hard</div>
+          <div style="font-size:12px;color:var(--text-dim);">Quick examples you can search &amp; try</div>
         </div>
         <button type="button" class="btn btn-icon btn-sm" data-close-modal="manualBackdrop" aria-label="Close">✕</button>
       </div>
       <input type="search" class="text-input" id="manualSearch" placeholder="Search SELECT, WHERE, JOIN, COUNT..." />
       <div class="segmented" id="manualTierTabs">
         <button type="button" class="seg-btn is-active" data-manual-tier="all">All</button>
-        <button type="button" class="seg-btn" data-manual-tier="basic">Easy</button>
-        <button type="button" class="seg-btn" data-manual-tier="medium">Medium</button>
-        <button type="button" class="seg-btn" data-manual-tier="advanced">Hard</button>
+        <button type="button" class="seg-btn" data-manual-tier="basic"><span class="mcq-diff-dot easy"></span></button>
+        <button type="button" class="seg-btn" data-manual-tier="medium"><span class="mcq-diff-dot medium"></span></button>
+        <button type="button" class="seg-btn" data-manual-tier="advanced"><span class="mcq-diff-dot hard"></span></button>
       </div>
       <div id="manualList" style="display:flex;flex-direction:column;gap:10px;padding-bottom:24px;"></div>
     </aside>
@@ -3619,20 +3619,20 @@ else if (typeof exports === 'object'){
   const TIERS = {
     basic: {
       id: 'basic',
-      label: 'Act I · The Night of the Murder (Basic SQL)',
-      shortLabel: 'Act I · Basic',
+      label: 'Act I · The Night of the Murder',
+      shortLabel: 'Act I',
       description: '5 beginner-friendly chapters inside the locked study: check door logs, muddy alibis, the poisoned decanter, blackout patrol times, and the missing master key.',
     },
     medium: {
       id: 'medium',
-      label: 'Act II · Uncovering the Plot (Medium SQL)',
-      shortLabel: 'Act II · Medium',
+      label: 'Act II · Uncovering the Plot',
+      shortLabel: 'Act II',
       description: '3 relational chapters through the shadowed manor halls: trace an unscanned parcel, late-night secret phone calls, and a fake staff identity.',
     },
     advanced: {
       id: 'advanced',
-      label: 'Act III · The Mastermind & Arrest (Advanced SQL)',
-      shortLabel: 'Act III · Advanced',
+      label: 'Act III · The Mastermind & Arrest',
+      shortLabel: 'Act III',
       description: '3 forensic chapters in the underground archive: expose blood-money payouts, rapid midnight bank drains, and the recursive syndicate web behind the murder.',
     },
   };
