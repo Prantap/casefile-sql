@@ -1622,17 +1622,26 @@ table.result-table tr:hover td { background: var(--bg-hover); }
   color: var(--accent);
 }
 .mcq-diff {
-  font-family: ui-monospace, Menlo, monospace;
-  font-size: 10.5px;
-  font-weight: 700;
-  text-transform: uppercase;
-  padding: 1px 6px;
-  border-radius: 4px;
-  background: var(--success-soft);
-  color: var(--success);
+  display: inline-block;
+  width: 22px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--success);
+  vertical-align: middle;
 }
-.mcq-diff.medium { background: var(--info-soft); color: var(--info); }
-.mcq-diff.tricky { background: var(--danger-soft); color: var(--danger); }
+.mcq-diff.easy { background: var(--success); }
+.mcq-diff.medium { background: var(--info); }
+.mcq-diff.tricky, .mcq-diff.hard { background: var(--danger); }
+.mcq-diff-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.mcq-diff-dot.easy { background: var(--success); }
+.mcq-diff-dot.medium { background: var(--info); }
+.mcq-diff-dot.tricky, .mcq-diff-dot.hard { background: var(--danger); }
 .mcq-question {
   margin: 0 0 12px;
   font-size: 14.5px;
@@ -10404,7 +10413,7 @@ else if (typeof exports === 'object'){
             <span class="mcq-qnum">Q${idx + 1}</span>
             <span class="chip">${esc(q.subtopic)}</span>
           </span>
-          <span class="mcq-diff ${esc(q.difficulty)}">${esc(q.difficulty)}</span>
+          <span class="mcq-diff ${esc(q.difficulty)}" aria-hidden="true"></span>
         </div>
         <p class="mcq-question">${formatInlineCode(q.question)}</p>
         <div class="mcq-options">${optsHtml}</div>
@@ -10519,7 +10528,7 @@ else if (typeof exports === 'object'){
         <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
           <div class="segmented">
             ${['all', 'easy', 'medium', 'tricky']
-              .map(d => `<button type="button" class="seg-btn ${mcqDifficulty === d ? 'is-active' : ''}" data-mcq-diff="${d}">${d[0].toUpperCase() + d.slice(1)}</button>`)
+              .map(d => `<button type="button" class="seg-btn ${mcqDifficulty === d ? 'is-active' : ''}" data-mcq-diff="${d}" aria-label="${d === 'all' ? 'All questions' : 'Color filter'}">${d === 'all' ? 'All' : `<span class="mcq-diff-dot ${d}"></span>`}</button>`)
               .join('')}
           </div>
           <button type="button" class="mcq-pill ${mcqMissedOnly ? 'is-active' : ''}" id="btnMcqMissedOnly">Missed Only</button>

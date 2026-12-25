@@ -1352,7 +1352,7 @@
             <span class="mcq-qnum">Q${idx + 1}</span>
             <span class="chip">${esc(q.subtopic)}</span>
           </span>
-          <span class="mcq-diff ${esc(q.difficulty)}">${esc(q.difficulty)}</span>
+          <span class="mcq-diff ${esc(q.difficulty)}" aria-hidden="true"></span>
         </div>
         <p class="mcq-question">${formatInlineCode(q.question)}</p>
         <div class="mcq-options">${optsHtml}</div>
@@ -1467,7 +1467,7 @@
         <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
           <div class="segmented">
             ${['all', 'easy', 'medium', 'tricky']
-              .map(d => `<button type="button" class="seg-btn ${mcqDifficulty === d ? 'is-active' : ''}" data-mcq-diff="${d}">${d[0].toUpperCase() + d.slice(1)}</button>`)
+              .map(d => `<button type="button" class="seg-btn ${mcqDifficulty === d ? 'is-active' : ''}" data-mcq-diff="${d}" aria-label="${d === 'all' ? 'All questions' : 'Color filter'}">${d === 'all' ? 'All' : `<span class="mcq-diff-dot ${d}"></span>`}</button>`)
               .join('')}
           </div>
           <button type="button" class="mcq-pill ${mcqMissedOnly ? 'is-active' : ''}" id="btnMcqMissedOnly">Missed Only</button>
