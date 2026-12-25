@@ -27,6 +27,8 @@ const scripts = [
   'data/cases-medium.js',
   'data/cases-advanced.js',
   'data/basic-mcqs.js',
+  'data/more-mcqs.js',
+  'data/playground.js',
   'data/journal.js',
   'js/haystack.js',
   'js/i18n.js',

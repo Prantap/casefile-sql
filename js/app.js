@@ -1,6 +1,9 @@
 (function () {
   const { RANKS, CONCEPTS, TIERS } = window.CASEFILE_CURRICULUM;
-  const MCQ_PACKS = (window.CASEFILE_MCQS && window.CASEFILE_MCQS.MCQ_PACKS) || [];
+  const MCQ_PACKS = [
+    ...((window.CASEFILE_MCQS && window.CASEFILE_MCQS.MCQ_PACKS) || []),
+    ...((window.CASEFILE_MORE_MCQS && window.CASEFILE_MORE_MCQS.MORE_MCQ_PACKS) || []),
+  ];
   const TOTAL_MCQS = MCQ_PACKS.reduce((a, p) => a + p.questions.length, 0);
   const ALL_CASES = [
     ...window.CASEFILE_BASIC,
@@ -46,6 +49,9 @@
       mcqAnswers: {},
       mcqAwarded: {},
       mode: 'guided',
+      streak: 0,
+      lastActiveDate: '',
+      dailySolvedDate: '',
     };
   }
 
@@ -222,6 +228,11 @@
       const rightMcqs = getMcqStats().correct;
       $('topMcqCount').textContent = `${rightMcqs}/${TOTAL_MCQS}`;
     }
+    if ($('hubStreak')) {
+      const st = state.streak || 0;
+      $('hubStreak').textContent = `${st} ${st === 1 ? 'day' : 'days'}`;
+    }
+    if (typeof renderDailyChallenge === 'function') renderDailyChallenge();
 
     const nextCase = ALL_CASES.find(c => !state.solvedCases[c.id]) || ALL_CASES[0];
     $('btnStartNext').textContent = solvedCount === 0
@@ -350,6 +361,7 @@
     $('viewWorkspace').classList.remove('is-active');
     if ($('viewMcq')) $('viewMcq').classList.remove('is-active');
     if ($('viewJournal')) $('viewJournal').classList.remove('is-active');
+    if ($('viewPlayground')) $('viewPlayground').classList.remove('is-active');
     $('topbarCrumb').style.display = 'none';
     applyI18n();
     updateProgressUI();
@@ -365,9 +377,10 @@
     $('viewHub').classList.remove('is-active');
     $('viewWorkspace').classList.remove('is-active');
     if ($('viewJournal')) $('viewJournal').classList.remove('is-active');
+    if ($('viewPlayground')) $('viewPlayground').classList.remove('is-active');
     $('viewMcq').classList.add('is-active');
     $('topbarCrumb').style.display = 'flex';
-    $('crumbText').innerHTML = `Basic Drill <strong>90 SQL MCQs</strong>`;
+    $('crumbText').innerHTML = `Quiz Arena <strong>${TOTAL_MCQS} SQL MCQs</strong>`;
     renderMcqArena();
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
@@ -377,6 +390,7 @@
     $('viewHub').classList.remove('is-active');
     $('viewWorkspace').classList.remove('is-active');
     if ($('viewMcq')) $('viewMcq').classList.remove('is-active');
+    if ($('viewPlayground')) $('viewPlayground').classList.remove('is-active');
     $('viewJournal').classList.add('is-active');
     $('topbarCrumb').style.display = 'flex';
     $('crumbText').innerHTML = `Journal <strong>Visual SQL Guides</strong>`;
@@ -421,6 +435,7 @@
     $('viewHub').classList.remove('is-active');
     if ($('viewMcq')) $('viewMcq').classList.remove('is-active');
     if ($('viewJournal')) $('viewJournal').classList.remove('is-active');
+    if ($('viewPlayground')) $('viewPlayground').classList.remove('is-active');
     $('viewWorkspace').classList.add('is-active');
     $('topbarCrumb').style.display = 'flex';
     $('crumbText').innerHTML = `${esc(c.code)} <strong>${esc(c.title)}</strong>`;
@@ -2120,4 +2135,194 @@
   if (!state.seenTutorial && Object.keys(state.solvedCases || {}).length === 0) {
     setTimeout(openTutorial, 450);
   }
+
+  // ---------- Daily Streak & 1-Minute Challenge ----------
+  function todayKey() {
+    const d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function yesterdayKey() {
+    const d = new Date(Date.now() - 86400000);
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function recordDailyStreak() {
+    const t = todayKey();
+    if (state.lastActiveDate === t) return;
+    if (state.lastActiveDate === yesterdayKey()) {
+      state.streak = (state.streak || 0) + 1;
+    } else {
+      state.streak = 1;
+    }
+    state.lastActiveDate = t;
+    saveState();
+    if ($('hubStreak')) $('hubStreak').textContent = state.streak + (state.streak === 1 ? ' day' : ' days');
+  }
+  function getDailyQuestion() {
+    const flat = [];
+    MCQ_PACKS.forEach(p => (p.questions || []).forEach(q => flat.push({ caseId: p.caseId, ...q })));
+    if (!flat.length) return null;
+    const t = todayKey();
+    let hash = 0;
+    for (let i = 0; i < t.length; i++) hash = (hash * 31 + t.charCodeAt(i)) >>> 0;
+    return flat[hash % flat.length];
+  }
+  function renderDailyChallenge() {
+    const host = $('dailyChallengeCard');
+    if (!host) return;
+    const q = getDailyQuestion();
+    if (!q) { host.style.display = 'none'; return; }
+    const t = todayKey();
+    const solved = state.dailySolvedDate === t;
+    const opts = q.options || q.choices || [];
+    const ansIdx = typeof q.answer === 'number' ? q.answer : (typeof q.correct === 'number' ? q.correct : 0);
+    host.innerHTML =
+      '<div class="daily-card-head">' +
+        '<div><span class="badge">Daily 1-Minute Puzzle</span> <strong style="margin-left:8px;">' + esc(q.caseId) + '</strong></div>' +
+        '<span class="mono" style="font-size:12px;color:var(--ink-soft);">' + (solved ? 'Done today ✓ (+15 XP)' : '+15 XP') + '</span>' +
+      '</div>' +
+      '<p class="daily-q">' + esc(q.q || q.question || '') + '</p>' +
+      '<div class="daily-opts" id="dailyOpts">' +
+        opts.map((opt, i) => '<button type="button" class="daily-opt" data-idx="' + i + '">' + esc(opt) + '</button>').join('') +
+      '</div>' +
+      '<div class="daily-feedback" id="dailyFeedback">' + (solved ? 'Come back tomorrow for a new puzzle!' : 'Pick the best answer to earn your daily bonus and keep your streak going.') + '</div>';
+    host.querySelectorAll('.daily-opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.idx);
+        const fb = $('dailyFeedback');
+        host.querySelectorAll('.daily-opt').forEach(b => b.classList.remove('is-correct', 'is-wrong'));
+        if (idx === ansIdx) {
+          btn.classList.add('is-correct');
+          if (state.dailySolvedDate !== t) {
+            state.dailySolvedDate = t;
+            state.xp += 15;
+            recordDailyStreak();
+            saveState();
+            updateProgressUI();
+            if (fb) fb.textContent = 'Spot on! +15 XP earned. ' + (q.explain || q.explanation || '');
+          } else if (fb) {
+            fb.textContent = 'Correct! ' + (q.explain || q.explanation || '');
+          }
+        } else {
+          btn.classList.add('is-wrong');
+          if (fb) fb.textContent = 'Not quite — try another option!';
+        }
+      });
+    });
+  }
+
+  // ---------- SQL Playground / Sandbox ----------
+  const PLAYGROUND_DBS = (window.CASEFILE_PLAYGROUND && window.CASEFILE_PLAYGROUND.PLAYGROUND_DBS) || [];
+  let activePgDbId = PLAYGROUND_DBS[0] ? PLAYGROUND_DBS[0].id : 'students';
+  let pgDb = null;
+
+  async function loadPlaygroundDb(id) {
+    activePgDbId = id || activePgDbId;
+    const def = PLAYGROUND_DBS.find(d => d.id === activePgDbId) || PLAYGROUND_DBS[0];
+    if (!def) return;
+    if (pgDb) { try { pgDb.close(); } catch (_) {} pgDb = null; }
+    const SQL = await window.CASEFILE_ENGINE.getSqlRuntime();
+    pgDb = new SQL.Database();
+    if (def.schemaSql) pgDb.run(def.schemaSql);
+    if (def.seedSql) pgDb.run(def.seedSql);
+    renderPlayground(def);
+  }
+
+  function renderPlayground(def) {
+    if ($('pgDbTabs')) {
+      $('pgDbTabs').innerHTML = PLAYGROUND_DBS.map(d =>
+        '<button type="button" class="pg-db-tab' + (d.id === activePgDbId ? ' is-active' : '') + '" data-pg="' + esc(d.id) + '">' + esc(d.label || d.name || d.id) + '</button>'
+      ).join('');
+      $('pgDbTabs').querySelectorAll('[data-pg]').forEach(btn => {
+        btn.addEventListener('click', () => loadPlaygroundDb(btn.dataset.pg));
+      });
+    }
+    if ($('pgExamples')) {
+      const ex = def.examples || [];
+      $('pgExamples').innerHTML = ex.map((e, i) =>
+        '<button type="button" class="pg-ex-btn" data-ex="' + i + '">' + esc(e.label || e.title || ('Example ' + (i + 1))) + '</button>'
+      ).join('');
+      $('pgExamples').querySelectorAll('[data-ex]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = ex[Number(btn.dataset.ex)];
+          if (item && $('pgTextarea')) {
+            $('pgTextarea').value = item.sql;
+            runPlaygroundSql();
+          }
+        });
+      });
+    }
+    if ($('pgMeta')) {
+      $('pgMeta').textContent = (def.desc || def.description || 'Try SELECT, INSERT, UPDATE, DELETE, or CREATE TABLE.');
+    }
+    if ($('pgTextarea') && !$('pgTextarea').value.trim() && def.examples && def.examples[0]) {
+      $('pgTextarea').value = def.examples[0].sql;
+    }
+  }
+
+  function runPlaygroundSql() {
+    if (!pgDb || !$('pgTextarea') || !$('pgOutput')) return;
+    const sql = $('pgTextarea').value.trim();
+    if (!sql) return;
+    try {
+      const res = pgDb.exec(sql);
+      if (!res || !res.length) {
+        $('pgOutput').innerHTML = '<div class="pg-msg is-ok">Command ran successfully! (No rows returned.)</div>';
+        return;
+      }
+      const last = res[res.length - 1];
+      const ths = last.columns.map(c => '<th>' + esc(c) + '</th>').join('');
+      const trs = last.values.slice(0, 200).map(row => '<tr>' + row.map(v => '<td>' + (v === null ? '<span class="null-pill">NULL</span>' : esc(String(v))) + '</td>').join('') + '</tr>').join('');
+      $('pgOutput').innerHTML = '<table class="data-table"><thead><tr>' + ths + '</tr></thead><tbody>' + trs + '</tbody></table>' +
+        '<div class="pg-msg" style="margin-top:8px;">' + last.values.length + ' row(s) returned.</div>';
+    } catch (err) {
+      $('pgOutput').innerHTML = '<div class="pg-msg is-err">' + esc(err.message || String(err)) + '</div>';
+    }
+  }
+
+  async function showPlayground() {
+    $('viewHub').classList.remove('is-active');
+    $('viewWorkspace').classList.remove('is-active');
+    if ($('viewMcq')) $('viewMcq').classList.remove('is-active');
+    if ($('viewJournal')) $('viewJournal').classList.remove('is-active');
+    if ($('viewPlayground')) $('viewPlayground').classList.add('is-active');
+    $('topbarCrumb').style.display = 'flex';
+    $('crumbText').innerHTML = 'Sandbox <strong>Free SQL Practice</strong>';
+    await loadPlaygroundDb(activePgDbId);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  // Bind new controls safely
+  if ($('btnPlaygroundNav')) $('btnPlaygroundNav').addEventListener('click', showPlayground);
+  if ($('btnPgBackHub')) $('btnPgBackHub').addEventListener('click', showHub);
+  if ($('btnPgResetDb')) $('btnPgResetDb').addEventListener('click', () => loadPlaygroundDb(activePgDbId));
+  if ($('btnPgRun')) $('btnPgRun').addEventListener('click', runPlaygroundSql);
+  if ($('btnPgTables')) $('btnPgTables').addEventListener('click', () => {
+    if ($('pgTextarea')) {
+      $('pgTextarea').value = "SELECT name AS table_name FROM sqlite_master WHERE type = 'table' ORDER BY name;";
+      runPlaygroundSql();
+    }
+  });
+  if ($('btnOpenDaily')) $('btnOpenDaily').addEventListener('click', () => {
+    const el = $('dailyChallengeCard');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+  if ($('mobJumpStory')) $('mobJumpStory').addEventListener('click', () => {
+    const el = document.querySelector('.pane-left');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  if ($('mobJumpSql')) $('mobJumpSql').addEventListener('click', () => {
+    const el = $('sqlInput');
+    if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.focus(); }
+  });
+  if ($('mobJumpRun')) $('mobJumpRun').addEventListener('click', () => {
+    const el = $('btnRun');
+    if (el) el.click();
+  });
+  if ($('mobJumpRes')) $('mobJumpRes').addEventListener('click', () => {
+    const el = $('resultsMeta');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  recordDailyStreak();
+  renderDailyChallenge();
 })();

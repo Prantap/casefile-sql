@@ -30,7 +30,8 @@
         <span class="xp-num" id="topXp">0 XP</span>
         <span class="xp-label" style="color:var(--text-dim);">· <span id="topMasteryCount">0/23</span></span>
       </button>
-      <button type="button" class="btn btn-sm" id="btnMcqNav" title="Practice 90 easy SQL quiz questions"><span data-i18n="navMcqs">Quiz</span> <span class="mono" style="color:var(--accent);margin-left:2px;" id="topMcqCount">0/90</span></button>
+      <button type="button" class="btn btn-sm" id="btnMcqNav" title="Practice 126 SQL quiz questions across all 11 cases"><span data-i18n="navMcqs">Quiz</span> <span class="mono" style="color:var(--accent);margin-left:2px;" id="topMcqCount">0/126</span></button>
+      <button type="button" class="btn btn-sm" id="btnPlaygroundNav" title="Free SQL Sandbox to practice any command safely">Sandbox</button>
       <button type="button" class="btn btn-sm" id="btnJournalNav" title="Short visual SQL lessons with try-it boxes" data-i18n="navJournal">Lessons</button>
       <button type="button" class="btn btn-sm" id="btnManual" data-i18n="navManual">Cheat Sheet</button>
       <button type="button" class="btn btn-sm" id="btnTutorial" title="Quick 30-second guide for beginners">? Guide</button>
@@ -97,6 +98,10 @@
               <div class="stat-lbl" data-i18n="sqlSkills">Skills Learned</div>
             </div>
           </div>
+          <div class="streak-strip" id="streakStrip">
+            <span>🔥 Daily Streak: <strong id="hubStreak">1 day</strong></span>
+            <button type="button" class="btn btn-sm" id="btnOpenDaily">Daily 1-Min Quiz →</button>
+          </div>
         </aside>
       </section>
 
@@ -124,12 +129,15 @@
           <button type="button" class="start-step-card" id="btnPathQuiz">
             <span class="start-step-num">3</span>
             <div>
-              <strong>Try the Easy Quiz</strong>
-              <span>Test yourself with 90 short questions &amp; instant tips.</span>
+              <strong>Try the SQL Quiz</strong>
+              <span>126 short questions (Easy, Medium &amp; Hard) with tips.</span>
             </div>
           </button>
         </div>
       </section>
+
+      <!-- DAILY 1-MINUTE CHALLENGE -->
+      <section class="daily-card" id="dailyChallengeCard" aria-label="Daily 1-Minute SQL Challenge"></section>
 
       <div class="tier-filter-bar">
         <div class="segmented" role="tablist" aria-label="Filter cases by level">
@@ -311,6 +319,12 @@
         </div>
       </section>
     </div>
+    <nav class="mobile-jump-bar" aria-label="Quick jump">
+      <button type="button" class="btn btn-sm" id="mobJumpStory">Story</button>
+      <button type="button" class="btn btn-sm" id="mobJumpSql">SQL Box</button>
+      <button type="button" class="btn btn-primary btn-sm" id="mobJumpRun">▶ Run</button>
+      <button type="button" class="btn btn-sm" id="mobJumpRes">Results</button>
+    </nav>
   </main>
 
   <!-- BASIC MCQ ARENA VIEW -->
@@ -402,6 +416,45 @@
       </div>
     </div>
   </div>
+
+  <!-- SQL PLAYGROUND / SANDBOX VIEW -->
+  <main class="view" id="viewPlayground">
+    <div class="journal-shell">
+      <div class="mcq-hero">
+        <div>
+          <div class="hub-eyebrow">Free Practice · Zero Pressure</div>
+          <h1>SQL Playground</h1>
+          <p class="hub-lead">
+            Try <strong>any</strong> SQL command safely—<code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>, or even <code>CREATE TABLE</code>. Pick a fun sample database below and experiment freely!
+          </p>
+        </div>
+        <div class="dossier-summary">
+          <div style="font-size:12px;color:var(--text-muted);margin-bottom:10px;">Changes only live in your browser. Click <strong>Reset DB</strong> anytime to start fresh.</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm" id="btnPgBackHub">← All Cases</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btnPgResetDb">Reset DB</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pg-db-tabs" id="pgDbTabs"></div>
+      <div class="pg-examples" id="pgExamples"></div>
+
+      <div class="pg-card">
+        <div class="editor-toolbar">
+          <div class="toolbar-group">
+            <button type="button" class="btn btn-primary btn-sm" id="btnPgRun">▶ Run SQL</button>
+            <button type="button" class="btn btn-sm" id="btnPgTables">See Tables</button>
+          </div>
+          <span class="mono" style="font-size:11.5px;color:var(--text-dim);" id="pgMeta">Ready</span>
+        </div>
+        <textarea class="pg-editor" id="pgTextarea" spellcheck="false" placeholder="Type any SQL command here..."></textarea>
+        <div class="pg-output" id="pgOutput">
+          <div class="empty-state">Pick an example above or type your own SQL and click <strong>▶ Run SQL</strong>.</div>
+        </div>
+      </div>
+    </div>
+  </main>
 
   <!-- BEGINNER TUTORIAL MODAL -->
   <div class="backdrop" id="tutorialBackdrop" aria-hidden="true">
@@ -501,6 +554,8 @@
   <script src="data/cases-medium.js"></script>
   <script src="data/cases-advanced.js"></script>
   <script src="data/basic-mcqs.js"></script>
+  <script src="data/more-mcqs.js"></script>
+  <script src="data/playground.js"></script>
   <script src="data/journal.js"></script>
   <script src="js/haystack.js"></script>
   <script src="js/i18n.js"></script>
