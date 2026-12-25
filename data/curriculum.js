@@ -244,21 +244,21 @@
   const TIERS = {
     basic: {
       id: 'basic',
-      label: 'Tier I · Foundations',
-      shortLabel: 'Basic',
-      description: 'Interactive primers, clause-flow visuals, and 5 gentle cases covering exploration, filtering, missing data, grouping, cleanup & your first JOIN.',
+      label: 'Act I · The Night of the Murder (Basic SQL)',
+      shortLabel: 'Act I · Basic',
+      description: '5 beginner-friendly chapters inside the locked study: check door logs, muddy alibis, the poisoned decanter, blackout patrol times, and the missing master key.',
     },
     medium: {
       id: 'medium',
-      label: 'Tier II · Relational Reasoning',
-      shortLabel: 'Medium',
-      description: 'Join multiple tables, spot missing records with anti-joins, write subqueries, self-joins, and set ops.',
+      label: 'Act II · Uncovering the Plot (Medium SQL)',
+      shortLabel: 'Act II · Medium',
+      description: '3 relational chapters through the shadowed manor halls: trace an unscanned parcel, late-night secret phone calls, and a fake staff identity.',
     },
     advanced: {
       id: 'advanced',
-      label: 'Tier III · Forensic Mastery',
-      shortLabel: 'Advanced',
-      description: 'Build CTE pipelines, rank groups with window functions, detect timing bursts with LAG/LEAD, and walk graphs recursively.',
+      label: 'Act III · The Mastermind & Arrest (Advanced SQL)',
+      shortLabel: 'Act III · Advanced',
+      description: '3 forensic chapters in the underground archive: expose blood-money payouts, rapid midnight bank drains, and the recursive syndicate web behind the murder.',
     },
   };
 
