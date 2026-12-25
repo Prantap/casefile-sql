@@ -2189,6 +2189,173 @@ table.result-table th.is-sortable:hover { color: var(--text); }
   font-weight: 700;
 }
 
+/* ---------- Friendly 3-Step Start Here Path & Tutorial Modal ---------- */
+.start-path {
+  margin-bottom: 26px;
+  padding: 18px 20px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elev);
+}
+.start-path-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.start-path-head strong {
+  font-family: Georgia, serif;
+  font-size: 17px;
+  color: var(--text);
+}
+.start-path-head span {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+.start-path-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.start-step-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  text-align: left;
+  padding: 14px 15px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  cursor: pointer;
+  transition: border-color 0.16s, background 0.16s, transform 0.12s;
+}
+.start-step-card:hover {
+  border-color: var(--accent);
+  background: var(--bg-hover);
+  transform: translateY(-2px);
+}
+.start-step-num {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 13px;
+  font-weight: 800;
+}
+.start-step-card strong {
+  display: block;
+  font-size: 13.8px;
+  color: var(--text);
+  margin-bottom: 3px;
+}
+.start-step-card div span {
+  display: block;
+  font-size: 12.2px;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.modal-tut {
+  width: min(560px, 100%);
+}
+.tut-lead {
+  margin: 0 0 14px;
+  font-size: 14.2px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+.tut-example {
+  margin: 12px 0;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-input);
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--text);
+}
+.tut-mini-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  font-size: 12.5px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.tut-mini-table th {
+  background: var(--bg-hover);
+  color: var(--accent);
+  text-align: left;
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--border);
+}
+.tut-mini-table td {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+.tut-mini-table tr.is-match td {
+  background: var(--success-soft);
+  font-weight: 600;
+}
+.tut-tip-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+.tut-tip {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+.tut-tip strong {
+  display: block;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+.tut-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+.tut-dots {
+  display: inline-flex;
+  gap: 6px;
+}
+.tut-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--border-strong);
+}
+.tut-dot.is-active {
+  width: 22px;
+  background: var(--accent);
+}
+
+@media (max-width: 780px) {
+  .start-path-grid, .tut-tip-grid { grid-template-columns: 1fr; }
+}
+
 @media print {
   .topbar, .pane-right, .warrant-bar, .mode-row, .cp-actions, .primer-toggle, .toast, .backdrop, .mission-cover {
     display: none !important;
@@ -2230,6 +2397,7 @@ table.result-table th.is-sortable:hover { color: var(--text); }
       <button type="button" class="btn btn-sm" id="btnMcqNav" title="Practice 90 easy SQL quiz questions"><span data-i18n="navMcqs">Quiz</span> <span class="mono" style="color:var(--accent);margin-left:2px;" id="topMcqCount">0/90</span></button>
       <button type="button" class="btn btn-sm" id="btnJournalNav" title="Short visual SQL lessons with try-it boxes" data-i18n="navJournal">Lessons</button>
       <button type="button" class="btn btn-sm" id="btnManual" data-i18n="navManual">Cheat Sheet</button>
+      <button type="button" class="btn btn-sm" id="btnTutorial" title="Quick 30-second guide for beginners">? Guide</button>
       <button type="button" class="btn btn-sm" id="btnProfiles" title="Switch users or back up your progress">Save / Users</button>
       <select id="langSelect" class="lang-select" aria-label="Interface language" title="UI Language">
         <option value="en">EN</option>
@@ -2294,6 +2462,37 @@ table.result-table th.is-sortable:hover { color: var(--text); }
             </div>
           </div>
         </aside>
+      </section>
+
+      <!-- FRIENDLY 3-STEP BEGINNER PATH -->
+      <section class="start-path" aria-label="New to SQL? Start here">
+        <div class="start-path-head">
+          <strong>New to SQL? Take baby steps here</strong>
+          <span>No coding experience needed — mistakes never cost points!</span>
+        </div>
+        <div class="start-path-grid">
+          <button type="button" class="start-step-card" id="btnPathTutorial">
+            <span class="start-step-num">1</span>
+            <div>
+              <strong>30-Second Guide</strong>
+              <span>See how tables &amp; simple SQL questions work.</span>
+            </div>
+          </button>
+          <button type="button" class="start-step-card" id="btnPathCase1">
+            <span class="start-step-num">2</span>
+            <div>
+              <strong>Play Case 01 (Easy)</strong>
+              <span>Find who took the missing ledger in ~5 minutes.</span>
+            </div>
+          </button>
+          <button type="button" class="start-step-card" id="btnPathQuiz">
+            <span class="start-step-num">3</span>
+            <div>
+              <strong>Try the Easy Quiz</strong>
+              <span>Test yourself with 90 short questions &amp; instant tips.</span>
+            </div>
+          </button>
+        </div>
       </section>
 
       <div class="tier-filter-bar">
@@ -2568,35 +2767,56 @@ table.result-table th.is-sortable:hover { color: var(--text); }
     </div>
   </div>
 
-  <!-- FIELD MANUAL DRAWER -->
+  <!-- BEGINNER TUTORIAL MODAL -->
+  <div class="backdrop" id="tutorialBackdrop" aria-hidden="true">
+    <div class="modal modal-tut" role="dialog" aria-label="Quick SQL Beginner Guide">
+      <div class="modal-head">
+        <div>
+          <div class="hub-eyebrow" style="margin-bottom:4px;" id="tutStepLabel">Step 1 of 4 · Quick Guide</div>
+          <h2 id="tutTitle">What is SQL?</h2>
+        </div>
+        <button type="button" class="btn btn-icon btn-sm" data-close-modal="tutorialBackdrop" aria-label="Close">✕</button>
+      </div>
+      <div id="tutBody"></div>
+      <div class="tut-foot">
+        <div class="tut-dots" id="tutDots"></div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn btn-ghost btn-sm" id="btnTutPrev">← Back</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btnTutNext">Next →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHEAT SHEET DRAWER -->
   <div class="backdrop drawer-mode" id="manualBackdrop" aria-hidden="true">
-    <aside class="drawer" role="dialog" aria-label="SQL Field Manual">
+    <aside class="drawer" role="dialog" aria-label="SQL Cheat Sheet">
       <div class="modal-head" style="margin-bottom:0;">
         <div>
-          <h2 style="font-size:21px;">SQL Field Manual</h2>
-          <div style="font-size:12px;color:var(--text-dim);">Searchable reference · Basic → Advanced</div>
+          <h2 style="font-size:21px;">SQL Cheat Sheet</h2>
+          <div style="font-size:12px;color:var(--text-dim);">Quick examples you can search &amp; try · Easy → Hard</div>
         </div>
         <button type="button" class="btn btn-icon btn-sm" data-close-modal="manualBackdrop" aria-label="Close">✕</button>
       </div>
-      <input type="search" class="text-input" id="manualSearch" placeholder="Search JOIN, LAG, RECURSIVE, HAVING..." />
+      <input type="search" class="text-input" id="manualSearch" placeholder="Search SELECT, WHERE, JOIN, COUNT..." />
       <div class="segmented" id="manualTierTabs">
         <button type="button" class="seg-btn is-active" data-manual-tier="all">All</button>
-        <button type="button" class="seg-btn" data-manual-tier="basic">Basic</button>
+        <button type="button" class="seg-btn" data-manual-tier="basic">Easy</button>
         <button type="button" class="seg-btn" data-manual-tier="medium">Medium</button>
-        <button type="button" class="seg-btn" data-manual-tier="advanced">Advanced</button>
+        <button type="button" class="seg-btn" data-manual-tier="advanced">Hard</button>
       </div>
       <div id="manualList" style="display:flex;flex-direction:column;gap:10px;padding-bottom:24px;"></div>
     </aside>
   </div>
 
-  <!-- MASTERY MATRIX MODAL -->
+  <!-- MY SKILLS MODAL -->
   <div class="backdrop" id="masteryBackdrop" aria-hidden="true">
-    <div class="modal modal-wide" role="dialog" aria-label="SQL Mastery Matrix">
+    <div class="modal modal-wide" role="dialog" aria-label="My SQL Skills">
       <div class="modal-head">
         <div>
-          <h2>Cumulative SQL Mastery Matrix</h2>
+          <h2>My SQL Skills</h2>
           <div style="font-size:12.5px;color:var(--text-muted);">
-            Concepts light up <strong>Practiced</strong> when you write them in live queries and <strong>Mastered</strong> when you clear a checkpoint requiring them.
+            Skills turn <strong>Practiced</strong> when you try them in a query, and <strong>Mastered</strong> when you pass a step that uses them!
           </div>
         </div>
         <button type="button" class="btn btn-icon btn-sm" data-close-modal="masteryBackdrop" aria-label="Close">✕</button>
@@ -2605,13 +2825,13 @@ table.result-table th.is-sortable:hover { color: var(--text); }
     </div>
   </div>
 
-  <!-- WARRANT / ACCUSATION MODAL -->
+  <!-- SOLVE CASE / ANSWER MODAL -->
   <div class="backdrop" id="warrantBackdrop" aria-hidden="true">
-    <div class="modal" role="dialog" aria-label="Submit Warrant">
+    <div class="modal" role="dialog" aria-label="Solve Case">
       <div class="modal-head">
         <div>
           <div class="hub-eyebrow" style="margin-bottom:4px;" id="warrantCaseCode">CF-01</div>
-          <h2 id="warrantTitle">File Warrant</h2>
+          <h2 id="warrantTitle">Solve Case</h2>
         </div>
         <button type="button" class="btn btn-icon btn-sm" data-close-modal="warrantBackdrop" aria-label="Close">✕</button>
       </div>
@@ -9658,6 +9878,79 @@ else if (typeof exports === 'object'){
     ta.focus();
   }
 
+  // ---------- Friendly 4-Step Beginner Tutorial ----------
+  let tutStep = 0;
+  const TUTORIAL_STEPS = [
+    {
+      label: 'Step 1 of 4 · Baby Steps',
+      title: 'What is SQL? (It’s simpler than you think!)',
+      body: `
+        <p class="tut-lead">Think of a database like a folder of spreadsheets (called <strong>tables</strong>). <strong>SQL</strong> is just a polite way to ask a table a question.</p>
+        <div class="tut-example">SELECT name, department<br/>FROM staff<br/>WHERE department = 'Accounting';</div>
+        <p class="tut-lead" style="margin-bottom:6px;">In plain English, that just says: <em>"Show me the name and department from the staff table, but only for Accounting!"</em></p>
+        <table class="tut-mini-table">
+          <thead><tr><th>name</th><th>department</th></tr></thead>
+          <tbody>
+            <tr><td>Clara Voss</td><td>Archives</td></tr>
+            <tr class="is-match"><td>Victor Korr</td><td>Accounting  ← matched!</td></tr>
+            <tr class="is-match"><td>Martin Hale</td><td>Accounting  ← matched!</td></tr>
+          </tbody>
+        </table>`,
+    },
+    {
+      label: 'Step 2 of 4 · How the Game Works',
+      title: 'Solve short mysteries one clue at a time',
+      body: `
+        <p class="tut-lead">Every case gives you a short story and a few simple tables to search. Start with the <strong>Easy</strong> cases first — they teach you one tiny idea at a time.</p>
+        <div class="tut-tip-grid">
+          <div class="tut-tip"><strong>1. Read the clue</strong>Open <b>Story &amp; Steps</b> on the left to see what to look for.</div>
+          <div class="tut-tip"><strong>2. Peek at tables</strong>Click <b>Table Map</b> or <b>See Tables</b> to see what data you have.</div>
+          <div class="tut-tip"><strong>3. Ask a question</strong>Type a short SQL query in the box on the right.</div>
+          <div class="tut-tip"><strong>4. Solve the case</strong>When you find the answer, click <b>Solve Case →</b>!</div>
+        </div>`,
+    },
+    {
+      label: 'Step 3 of 4 · Zero Stress!',
+      title: 'You can’t break anything here',
+      body: `
+        <p class="tut-lead">Mistakes never cost points. Every button is built to help you learn without feeling stuck:</p>
+        <div class="tut-tip-grid">
+          <div class="tut-tip"><strong>▶ Run</strong>Shows the rows matching your query right away.</div>
+          <div class="tut-tip"><strong>✓ Check Step</strong>Checks if you found the right clue (order doesn’t matter!).</div>
+          <div class="tut-tip"><strong>Starter</strong>Fills in a tiny template with <code>___</code> blanks for you.</div>
+          <div class="tut-tip"><strong>Hint (0/3)</strong>Gives you a gentle nudge, a blueprint, or the full answer.</div>
+        </div>`,
+    },
+    {
+      label: 'Step 4 of 4 · Ready to Play?',
+      title: 'Take your first step in Case 01!',
+      body: `
+        <p class="tut-lead"><strong>Case 01: The Vanished Ledger</strong> takes about <strong>5 minutes</strong> and walks you through everything gently.</p>
+        <div class="tut-tip-grid">
+          <div class="tut-tip"><strong>Want quick practice?</strong>Try the <b>Quiz</b> tab for 90 short Easy SQL questions with instant answers.</div>
+          <div class="tut-tip"><strong>Want visual notes?</strong>Open <b>Lessons</b> or <b>Cheat Sheet</b> anytime — you can even press <b>? Guide</b> to see this again!</div>
+        </div>`,
+    },
+  ];
+
+  function renderTutorial() {
+    const s = TUTORIAL_STEPS[tutStep] || TUTORIAL_STEPS[0];
+    $('tutStepLabel').textContent = s.label;
+    $('tutTitle').textContent = s.title;
+    $('tutBody').innerHTML = s.body;
+    $('tutDots').innerHTML = TUTORIAL_STEPS
+      .map((_, i) => `<span class="tut-dot ${i === tutStep ? 'is-active' : ''}"></span>`)
+      .join('');
+    $('btnTutPrev').style.visibility = tutStep === 0 ? 'hidden' : 'visible';
+    $('btnTutNext').textContent = tutStep === TUTORIAL_STEPS.length - 1 ? 'Start Case 01 →' : 'Next →';
+  }
+
+  function openTutorial() {
+    tutStep = 0;
+    renderTutorial();
+    openModal('tutorialBackdrop');
+  }
+
   // ---------- Modal helpers ----------
   function openModal(id) {
     $(id).classList.add('is-open');
@@ -9934,19 +10227,45 @@ else if (typeof exports === 'object'){
     $('btnWarrantSqlMode').addEventListener('click', () => setWarrantMode('sql'));
     $('btnSubmitWarrantSql').addEventListener('click', handleWarrantSqlSubmit);
 
+    // Tutorial & Start Here path
+    $('btnTutorial').addEventListener('click', openTutorial);
+    $('btnPathTutorial').addEventListener('click', openTutorial);
+    $('btnPathCase1').addEventListener('click', () => openCase('case-01'));
+    $('btnPathQuiz').addEventListener('click', () => showMcqArena('case-01'));
+    $('btnTutPrev').addEventListener('click', () => {
+      if (tutStep > 0) { tutStep--; renderTutorial(); }
+    });
+    $('btnTutNext').addEventListener('click', () => {
+      if (tutStep < TUTORIAL_STEPS.length - 1) {
+        tutStep++;
+        renderTutorial();
+      } else {
+        state.seenTutorial = true;
+        saveState();
+        closeModal('tutorialBackdrop');
+        openCase('case-01');
+      }
+    });
+
     // Close modals/drawers
     document.querySelectorAll('.backdrop').forEach(bd => {
       bd.addEventListener('click', e => {
-        if (e.target === bd) closeModal(bd.id);
+        if (e.target === bd) {
+          if (bd.id === 'tutorialBackdrop') { state.seenTutorial = true; saveState(); }
+          closeModal(bd.id);
+        }
       });
     });
     document.addEventListener('click', e => {
       const btn = e.target.closest('[data-close-modal]');
-      if (btn) closeModal(btn.dataset.closeModal);
+      if (btn) {
+        if (btn.dataset.closeModal === 'tutorialBackdrop') { state.seenTutorial = true; saveState(); }
+        closeModal(btn.dataset.closeModal);
+      }
     });
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
-        ['manualBackdrop', 'masteryBackdrop', 'warrantBackdrop', 'profilesBackdrop'].forEach(closeModal);
+        ['manualBackdrop', 'masteryBackdrop', 'warrantBackdrop', 'profilesBackdrop', 'tutorialBackdrop'].forEach(closeModal);
       }
     });
   }
@@ -9957,6 +10276,9 @@ else if (typeof exports === 'object'){
   bindEvents();
   updateProgressUI();
   renderCaseBoard();
+  if (!state.seenTutorial && Object.keys(state.solvedCases || {}).length === 0) {
+    setTimeout(openTutorial, 450);
+  }
 })();
 
 </script>

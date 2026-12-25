@@ -2180,6 +2180,173 @@ table.result-table th.is-sortable:hover { color: var(--text); }
   font-weight: 700;
 }
 
+/* ---------- Friendly 3-Step Start Here Path & Tutorial Modal ---------- */
+.start-path {
+  margin-bottom: 26px;
+  padding: 18px 20px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elev);
+}
+.start-path-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.start-path-head strong {
+  font-family: Georgia, serif;
+  font-size: 17px;
+  color: var(--text);
+}
+.start-path-head span {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+.start-path-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.start-step-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  text-align: left;
+  padding: 14px 15px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  cursor: pointer;
+  transition: border-color 0.16s, background 0.16s, transform 0.12s;
+}
+.start-step-card:hover {
+  border-color: var(--accent);
+  background: var(--bg-hover);
+  transform: translateY(-2px);
+}
+.start-step-num {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 13px;
+  font-weight: 800;
+}
+.start-step-card strong {
+  display: block;
+  font-size: 13.8px;
+  color: var(--text);
+  margin-bottom: 3px;
+}
+.start-step-card div span {
+  display: block;
+  font-size: 12.2px;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.modal-tut {
+  width: min(560px, 100%);
+}
+.tut-lead {
+  margin: 0 0 14px;
+  font-size: 14.2px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+.tut-example {
+  margin: 12px 0;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-input);
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--text);
+}
+.tut-mini-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  font-size: 12.5px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.tut-mini-table th {
+  background: var(--bg-hover);
+  color: var(--accent);
+  text-align: left;
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--border);
+}
+.tut-mini-table td {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+.tut-mini-table tr.is-match td {
+  background: var(--success-soft);
+  font-weight: 600;
+}
+.tut-tip-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+.tut-tip {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+.tut-tip strong {
+  display: block;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+.tut-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+.tut-dots {
+  display: inline-flex;
+  gap: 6px;
+}
+.tut-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--border-strong);
+}
+.tut-dot.is-active {
+  width: 22px;
+  background: var(--accent);
+}
+
+@media (max-width: 780px) {
+  .start-path-grid, .tut-tip-grid { grid-template-columns: 1fr; }
+}
+
 @media print {
   .topbar, .pane-right, .warrant-bar, .mode-row, .cp-actions, .primer-toggle, .toast, .backdrop, .mission-cover {
     display: none !important;

@@ -33,6 +33,7 @@
       <button type="button" class="btn btn-sm" id="btnMcqNav" title="Practice 90 easy SQL quiz questions"><span data-i18n="navMcqs">Quiz</span> <span class="mono" style="color:var(--accent);margin-left:2px;" id="topMcqCount">0/90</span></button>
       <button type="button" class="btn btn-sm" id="btnJournalNav" title="Short visual SQL lessons with try-it boxes" data-i18n="navJournal">Lessons</button>
       <button type="button" class="btn btn-sm" id="btnManual" data-i18n="navManual">Cheat Sheet</button>
+      <button type="button" class="btn btn-sm" id="btnTutorial" title="Quick 30-second guide for beginners">? Guide</button>
       <button type="button" class="btn btn-sm" id="btnProfiles" title="Switch users or back up your progress">Save / Users</button>
       <select id="langSelect" class="lang-select" aria-label="Interface language" title="UI Language">
         <option value="en">EN</option>
@@ -97,6 +98,37 @@
             </div>
           </div>
         </aside>
+      </section>
+
+      <!-- FRIENDLY 3-STEP BEGINNER PATH -->
+      <section class="start-path" aria-label="New to SQL? Start here">
+        <div class="start-path-head">
+          <strong>New to SQL? Take baby steps here</strong>
+          <span>No coding experience needed — mistakes never cost points!</span>
+        </div>
+        <div class="start-path-grid">
+          <button type="button" class="start-step-card" id="btnPathTutorial">
+            <span class="start-step-num">1</span>
+            <div>
+              <strong>30-Second Guide</strong>
+              <span>See how tables &amp; simple SQL questions work.</span>
+            </div>
+          </button>
+          <button type="button" class="start-step-card" id="btnPathCase1">
+            <span class="start-step-num">2</span>
+            <div>
+              <strong>Play Case 01 (Easy)</strong>
+              <span>Find who took the missing ledger in ~5 minutes.</span>
+            </div>
+          </button>
+          <button type="button" class="start-step-card" id="btnPathQuiz">
+            <span class="start-step-num">3</span>
+            <div>
+              <strong>Try the Easy Quiz</strong>
+              <span>Test yourself with 90 short questions &amp; instant tips.</span>
+            </div>
+          </button>
+        </div>
       </section>
 
       <div class="tier-filter-bar">
@@ -371,35 +403,56 @@
     </div>
   </div>
 
-  <!-- FIELD MANUAL DRAWER -->
+  <!-- BEGINNER TUTORIAL MODAL -->
+  <div class="backdrop" id="tutorialBackdrop" aria-hidden="true">
+    <div class="modal modal-tut" role="dialog" aria-label="Quick SQL Beginner Guide">
+      <div class="modal-head">
+        <div>
+          <div class="hub-eyebrow" style="margin-bottom:4px;" id="tutStepLabel">Step 1 of 4 · Quick Guide</div>
+          <h2 id="tutTitle">What is SQL?</h2>
+        </div>
+        <button type="button" class="btn btn-icon btn-sm" data-close-modal="tutorialBackdrop" aria-label="Close">✕</button>
+      </div>
+      <div id="tutBody"></div>
+      <div class="tut-foot">
+        <div class="tut-dots" id="tutDots"></div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn btn-ghost btn-sm" id="btnTutPrev">← Back</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btnTutNext">Next →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHEAT SHEET DRAWER -->
   <div class="backdrop drawer-mode" id="manualBackdrop" aria-hidden="true">
-    <aside class="drawer" role="dialog" aria-label="SQL Field Manual">
+    <aside class="drawer" role="dialog" aria-label="SQL Cheat Sheet">
       <div class="modal-head" style="margin-bottom:0;">
         <div>
-          <h2 style="font-size:21px;">SQL Field Manual</h2>
-          <div style="font-size:12px;color:var(--text-dim);">Searchable reference · Basic → Advanced</div>
+          <h2 style="font-size:21px;">SQL Cheat Sheet</h2>
+          <div style="font-size:12px;color:var(--text-dim);">Quick examples you can search &amp; try · Easy → Hard</div>
         </div>
         <button type="button" class="btn btn-icon btn-sm" data-close-modal="manualBackdrop" aria-label="Close">✕</button>
       </div>
-      <input type="search" class="text-input" id="manualSearch" placeholder="Search JOIN, LAG, RECURSIVE, HAVING..." />
+      <input type="search" class="text-input" id="manualSearch" placeholder="Search SELECT, WHERE, JOIN, COUNT..." />
       <div class="segmented" id="manualTierTabs">
         <button type="button" class="seg-btn is-active" data-manual-tier="all">All</button>
-        <button type="button" class="seg-btn" data-manual-tier="basic">Basic</button>
+        <button type="button" class="seg-btn" data-manual-tier="basic">Easy</button>
         <button type="button" class="seg-btn" data-manual-tier="medium">Medium</button>
-        <button type="button" class="seg-btn" data-manual-tier="advanced">Advanced</button>
+        <button type="button" class="seg-btn" data-manual-tier="advanced">Hard</button>
       </div>
       <div id="manualList" style="display:flex;flex-direction:column;gap:10px;padding-bottom:24px;"></div>
     </aside>
   </div>
 
-  <!-- MASTERY MATRIX MODAL -->
+  <!-- MY SKILLS MODAL -->
   <div class="backdrop" id="masteryBackdrop" aria-hidden="true">
-    <div class="modal modal-wide" role="dialog" aria-label="SQL Mastery Matrix">
+    <div class="modal modal-wide" role="dialog" aria-label="My SQL Skills">
       <div class="modal-head">
         <div>
-          <h2>Cumulative SQL Mastery Matrix</h2>
+          <h2>My SQL Skills</h2>
           <div style="font-size:12.5px;color:var(--text-muted);">
-            Concepts light up <strong>Practiced</strong> when you write them in live queries and <strong>Mastered</strong> when you clear a checkpoint requiring them.
+            Skills turn <strong>Practiced</strong> when you try them in a query, and <strong>Mastered</strong> when you pass a step that uses them!
           </div>
         </div>
         <button type="button" class="btn btn-icon btn-sm" data-close-modal="masteryBackdrop" aria-label="Close">✕</button>
@@ -408,13 +461,13 @@
     </div>
   </div>
 
-  <!-- WARRANT / ACCUSATION MODAL -->
+  <!-- SOLVE CASE / ANSWER MODAL -->
   <div class="backdrop" id="warrantBackdrop" aria-hidden="true">
-    <div class="modal" role="dialog" aria-label="Submit Warrant">
+    <div class="modal" role="dialog" aria-label="Solve Case">
       <div class="modal-head">
         <div>
           <div class="hub-eyebrow" style="margin-bottom:4px;" id="warrantCaseCode">CF-01</div>
-          <h2 id="warrantTitle">File Warrant</h2>
+          <h2 id="warrantTitle">Solve Case</h2>
         </div>
         <button type="button" class="btn btn-icon btn-sm" data-close-modal="warrantBackdrop" aria-label="Close">✕</button>
       </div>

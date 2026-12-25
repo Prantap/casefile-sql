@@ -1719,6 +1719,79 @@
     ta.focus();
   }
 
+  // ---------- Friendly 4-Step Beginner Tutorial ----------
+  let tutStep = 0;
+  const TUTORIAL_STEPS = [
+    {
+      label: 'Step 1 of 4 · Baby Steps',
+      title: 'What is SQL? (It’s simpler than you think!)',
+      body: `
+        <p class="tut-lead">Think of a database like a folder of spreadsheets (called <strong>tables</strong>). <strong>SQL</strong> is just a polite way to ask a table a question.</p>
+        <div class="tut-example">SELECT name, department<br/>FROM staff<br/>WHERE department = 'Accounting';</div>
+        <p class="tut-lead" style="margin-bottom:6px;">In plain English, that just says: <em>"Show me the name and department from the staff table, but only for Accounting!"</em></p>
+        <table class="tut-mini-table">
+          <thead><tr><th>name</th><th>department</th></tr></thead>
+          <tbody>
+            <tr><td>Clara Voss</td><td>Archives</td></tr>
+            <tr class="is-match"><td>Victor Korr</td><td>Accounting  ← matched!</td></tr>
+            <tr class="is-match"><td>Martin Hale</td><td>Accounting  ← matched!</td></tr>
+          </tbody>
+        </table>`,
+    },
+    {
+      label: 'Step 2 of 4 · How the Game Works',
+      title: 'Solve short mysteries one clue at a time',
+      body: `
+        <p class="tut-lead">Every case gives you a short story and a few simple tables to search. Start with the <strong>Easy</strong> cases first — they teach you one tiny idea at a time.</p>
+        <div class="tut-tip-grid">
+          <div class="tut-tip"><strong>1. Read the clue</strong>Open <b>Story &amp; Steps</b> on the left to see what to look for.</div>
+          <div class="tut-tip"><strong>2. Peek at tables</strong>Click <b>Table Map</b> or <b>See Tables</b> to see what data you have.</div>
+          <div class="tut-tip"><strong>3. Ask a question</strong>Type a short SQL query in the box on the right.</div>
+          <div class="tut-tip"><strong>4. Solve the case</strong>When you find the answer, click <b>Solve Case →</b>!</div>
+        </div>`,
+    },
+    {
+      label: 'Step 3 of 4 · Zero Stress!',
+      title: 'You can’t break anything here',
+      body: `
+        <p class="tut-lead">Mistakes never cost points. Every button is built to help you learn without feeling stuck:</p>
+        <div class="tut-tip-grid">
+          <div class="tut-tip"><strong>▶ Run</strong>Shows the rows matching your query right away.</div>
+          <div class="tut-tip"><strong>✓ Check Step</strong>Checks if you found the right clue (order doesn’t matter!).</div>
+          <div class="tut-tip"><strong>Starter</strong>Fills in a tiny template with <code>___</code> blanks for you.</div>
+          <div class="tut-tip"><strong>Hint (0/3)</strong>Gives you a gentle nudge, a blueprint, or the full answer.</div>
+        </div>`,
+    },
+    {
+      label: 'Step 4 of 4 · Ready to Play?',
+      title: 'Take your first step in Case 01!',
+      body: `
+        <p class="tut-lead"><strong>Case 01: The Vanished Ledger</strong> takes about <strong>5 minutes</strong> and walks you through everything gently.</p>
+        <div class="tut-tip-grid">
+          <div class="tut-tip"><strong>Want quick practice?</strong>Try the <b>Quiz</b> tab for 90 short Easy SQL questions with instant answers.</div>
+          <div class="tut-tip"><strong>Want visual notes?</strong>Open <b>Lessons</b> or <b>Cheat Sheet</b> anytime — you can even press <b>? Guide</b> to see this again!</div>
+        </div>`,
+    },
+  ];
+
+  function renderTutorial() {
+    const s = TUTORIAL_STEPS[tutStep] || TUTORIAL_STEPS[0];
+    $('tutStepLabel').textContent = s.label;
+    $('tutTitle').textContent = s.title;
+    $('tutBody').innerHTML = s.body;
+    $('tutDots').innerHTML = TUTORIAL_STEPS
+      .map((_, i) => `<span class="tut-dot ${i === tutStep ? 'is-active' : ''}"></span>`)
+      .join('');
+    $('btnTutPrev').style.visibility = tutStep === 0 ? 'hidden' : 'visible';
+    $('btnTutNext').textContent = tutStep === TUTORIAL_STEPS.length - 1 ? 'Start Case 01 →' : 'Next →';
+  }
+
+  function openTutorial() {
+    tutStep = 0;
+    renderTutorial();
+    openModal('tutorialBackdrop');
+  }
+
   // ---------- Modal helpers ----------
   function openModal(id) {
     $(id).classList.add('is-open');
@@ -1995,19 +2068,45 @@
     $('btnWarrantSqlMode').addEventListener('click', () => setWarrantMode('sql'));
     $('btnSubmitWarrantSql').addEventListener('click', handleWarrantSqlSubmit);
 
+    // Tutorial & Start Here path
+    $('btnTutorial').addEventListener('click', openTutorial);
+    $('btnPathTutorial').addEventListener('click', openTutorial);
+    $('btnPathCase1').addEventListener('click', () => openCase('case-01'));
+    $('btnPathQuiz').addEventListener('click', () => showMcqArena('case-01'));
+    $('btnTutPrev').addEventListener('click', () => {
+      if (tutStep > 0) { tutStep--; renderTutorial(); }
+    });
+    $('btnTutNext').addEventListener('click', () => {
+      if (tutStep < TUTORIAL_STEPS.length - 1) {
+        tutStep++;
+        renderTutorial();
+      } else {
+        state.seenTutorial = true;
+        saveState();
+        closeModal('tutorialBackdrop');
+        openCase('case-01');
+      }
+    });
+
     // Close modals/drawers
     document.querySelectorAll('.backdrop').forEach(bd => {
       bd.addEventListener('click', e => {
-        if (e.target === bd) closeModal(bd.id);
+        if (e.target === bd) {
+          if (bd.id === 'tutorialBackdrop') { state.seenTutorial = true; saveState(); }
+          closeModal(bd.id);
+        }
       });
     });
     document.addEventListener('click', e => {
       const btn = e.target.closest('[data-close-modal]');
-      if (btn) closeModal(btn.dataset.closeModal);
+      if (btn) {
+        if (btn.dataset.closeModal === 'tutorialBackdrop') { state.seenTutorial = true; saveState(); }
+        closeModal(btn.dataset.closeModal);
+      }
     });
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
-        ['manualBackdrop', 'masteryBackdrop', 'warrantBackdrop', 'profilesBackdrop'].forEach(closeModal);
+        ['manualBackdrop', 'masteryBackdrop', 'warrantBackdrop', 'profilesBackdrop', 'tutorialBackdrop'].forEach(closeModal);
       }
     });
   }
@@ -2018,4 +2117,7 @@
   bindEvents();
   updateProgressUI();
   renderCaseBoard();
+  if (!state.seenTutorial && Object.keys(state.solvedCases || {}).length === 0) {
+    setTimeout(openTutorial, 450);
+  }
 })();
