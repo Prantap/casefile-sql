@@ -220,10 +220,10 @@
     const basicCount = ALL_CASES.filter(c => c.tier === 'basic').length;
     const medCount = ALL_CASES.filter(c => c.tier === 'medium').length;
     const advCount = ALL_CASES.filter(c => c.tier === 'advanced').length;
-    if ($('fltAll')) $('fltAll').textContent = `All Tiers (${ALL_CASES.length})`;
-    if ($('fltBasic')) $('fltBasic').textContent = `Basic (${basicCount})`;
-    if ($('fltMedium')) $('fltMedium').textContent = `Medium (${medCount})`;
-    if ($('fltAdvanced')) $('fltAdvanced').textContent = `Advanced (${advCount})`;
+    if ($('fltAll')) $('fltAll').textContent = `All (${ALL_CASES.length})`;
+    if ($('fltBasic')) $('fltBasic').innerHTML = `<span class="mcq-diff-dot easy"></span> (${basicCount})`;
+    if ($('fltMedium')) $('fltMedium').innerHTML = `<span class="mcq-diff-dot medium"></span> (${medCount})`;
+    if ($('fltAdvanced')) $('fltAdvanced').innerHTML = `<span class="mcq-diff-dot hard"></span> (${advCount})`;
     if ($('topMcqCount')) {
       const rightMcqs = getMcqStats().correct;
       $('topMcqCount').textContent = `${rightMcqs}/${TOTAL_MCQS}`;

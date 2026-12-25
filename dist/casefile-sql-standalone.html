@@ -581,7 +581,10 @@ code, pre, .mono {
   border-radius: 50%;
   background: var(--border-strong);
 }
-.pip.on { background: var(--accent); }
+.pip.on { background: var(--success); }
+.case-card.tier-basic .pip.on { background: var(--success); }
+.case-card.tier-medium .pip.on { background: var(--info); }
+.case-card.tier-advanced .pip.on { background: var(--danger); }
 .xp-mini {
   font-family: ui-monospace, Menlo, monospace;
   font-weight: 700;
@@ -2716,9 +2719,9 @@ table.result-table th.is-sortable:hover { color: var(--text); }
       <div class="tier-filter-bar">
         <div class="segmented" role="tablist" aria-label="Filter cases by level">
           <button type="button" class="seg-btn is-active" data-tier-filter="all" id="fltAll">All (11)</button>
-          <button type="button" class="seg-btn" data-tier-filter="basic" id="fltBasic">Easy (5)</button>
-          <button type="button" class="seg-btn" data-tier-filter="medium" id="fltMedium">Medium (3)</button>
-          <button type="button" class="seg-btn" data-tier-filter="advanced" id="fltAdvanced">Hard (3)</button>
+          <button type="button" class="seg-btn" data-tier-filter="basic" id="fltBasic"><span class="mcq-diff-dot easy"></span> (5)</button>
+          <button type="button" class="seg-btn" data-tier-filter="medium" id="fltMedium"><span class="mcq-diff-dot medium"></span> (3)</button>
+          <button type="button" class="seg-btn" data-tier-filter="advanced" id="fltAdvanced"><span class="mcq-diff-dot hard"></span> (3)</button>
         </div>
         <div style="display:flex;gap:8px;align-items:center;">
           <button type="button" class="btn btn-sm" id="btnHubProfiles">Save / Users</button>
@@ -9281,10 +9284,10 @@ else if (typeof exports === 'object'){
     const basicCount = ALL_CASES.filter(c => c.tier === 'basic').length;
     const medCount = ALL_CASES.filter(c => c.tier === 'medium').length;
     const advCount = ALL_CASES.filter(c => c.tier === 'advanced').length;
-    if ($('fltAll')) $('fltAll').textContent = `All Tiers (${ALL_CASES.length})`;
-    if ($('fltBasic')) $('fltBasic').textContent = `Basic (${basicCount})`;
-    if ($('fltMedium')) $('fltMedium').textContent = `Medium (${medCount})`;
-    if ($('fltAdvanced')) $('fltAdvanced').textContent = `Advanced (${advCount})`;
+    if ($('fltAll')) $('fltAll').textContent = `All (${ALL_CASES.length})`;
+    if ($('fltBasic')) $('fltBasic').innerHTML = `<span class="mcq-diff-dot easy"></span> (${basicCount})`;
+    if ($('fltMedium')) $('fltMedium').innerHTML = `<span class="mcq-diff-dot medium"></span> (${medCount})`;
+    if ($('fltAdvanced')) $('fltAdvanced').innerHTML = `<span class="mcq-diff-dot hard"></span> (${advCount})`;
     if ($('topMcqCount')) {
       const rightMcqs = getMcqStats().correct;
       $('topMcqCount').textContent = `${rightMcqs}/${TOTAL_MCQS}`;

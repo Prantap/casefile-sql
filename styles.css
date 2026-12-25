@@ -572,7 +572,10 @@ code, pre, .mono {
   border-radius: 50%;
   background: var(--border-strong);
 }
-.pip.on { background: var(--accent); }
+.pip.on { background: var(--success); }
+.case-card.tier-basic .pip.on { background: var(--success); }
+.case-card.tier-medium .pip.on { background: var(--info); }
+.case-card.tier-advanced .pip.on { background: var(--danger); }
 .xp-mini {
   font-family: ui-monospace, Menlo, monospace;
   font-weight: 700;
