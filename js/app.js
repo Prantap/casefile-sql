@@ -236,10 +236,10 @@
 
     const nextCase = ALL_CASES.find(c => !state.solvedCases[c.id]) || ALL_CASES[0];
     $('btnStartNext').textContent = solvedCount === 0
-      ? `Start ${nextCase.code} →`
+      ? 'Start Playing →'
       : solvedCount === ALL_CASES.length
-      ? 'Replay Cases →'
-      : `Continue ${nextCase.code} →`;
+      ? 'Play Again →'
+      : 'Continue Playing →';
   }
 
   function getMcqStats(pack = null) {
@@ -1798,7 +1798,7 @@
       .map((_, i) => `<span class="tut-dot ${i === tutStep ? 'is-active' : ''}"></span>`)
       .join('');
     $('btnTutPrev').style.visibility = tutStep === 0 ? 'hidden' : 'visible';
-    $('btnTutNext').textContent = tutStep === TUTORIAL_STEPS.length - 1 ? 'Start Case 01 →' : 'Next →';
+    $('btnTutNext').textContent = tutStep === TUTORIAL_STEPS.length - 1 ? 'Start Playing →' : 'Next →';
   }
 
   function openTutorial() {
